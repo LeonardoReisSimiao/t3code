@@ -75,7 +75,8 @@ jobs:
           - platform: linux
             target: AppImage
             arch: x64
-            runner: ubuntu-latest
+            # The AppImage targets glibc <= 2.39 (scripts/linux-glibc.ts); newer runners link past it.
+            runner: ubuntu-24.04
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       # Writes this repository into app-update.yml, so installed apps update from its releases.
