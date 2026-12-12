@@ -52,7 +52,7 @@ This fork keeps product analytics, relay tracing and mobile diagnostics off unle
 Syncing from upstream (`pingdotgg/t3code`) always goes through a pull request, never a direct push or the "Sync fork" button:
 
 1. `git fetch upstream main`, branch from `origin/main`, then `git merge upstream/main`.
-2. Run `node .github/scripts/telemetry-guard.cjs` before pushing. On failure, review each hit: restore the opt-in default, or remove the new SDK/endpoint. Run it with `--update` only for a hit that sends nothing, and say why in the PR.
+2. Run `node .github/scripts/telemetry-guard.cjs` before pushing. On failure, review each hit: restore the opt-in default, or remove the new SDK/endpoint. Run it with `--update` only for a hit that sends nothing, and say why in the PR. Upstream workflows are not allowed here: `git rm` any it reports.
 3. Open the PR and merge only when the `Telemetry guard` check is green.
 
 ## The three ways to hurt yourself
