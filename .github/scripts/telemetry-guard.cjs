@@ -101,7 +101,11 @@ const INVARIANTS = [
 ];
 
 // Upstream workflows need its runners, secrets or moderation process; a sync must not revive them.
-const ALLOWED_WORKFLOWS = new Set(["agent-context-budget.yml", "telemetry-guard.yml"]);
+const ALLOWED_WORKFLOWS = new Set([
+  "agent-context-budget.yml",
+  "fork-release.yml",
+  "telemetry-guard.yml",
+]);
 
 function unexpectedWorkflows() {
   const directory = path.join(ROOT, ".github", "workflows");

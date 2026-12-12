@@ -55,6 +55,8 @@ Syncing from upstream (`pingdotgg/t3code`) always goes through a pull request, n
 2. Run `node .github/scripts/telemetry-guard.cjs` before pushing. On failure, review each hit: restore the opt-in default, or remove the new SDK/endpoint. Run it with `--update` only for a hit that sends nothing, and say why in the PR. Upstream workflows are not allowed here: `git rm` any it reports.
 3. Open the PR and merge only when the `Telemetry guard` check is green.
 
+Releases: push a plain semver tag (`vX.Y.Z`, higher than the last). `.github/workflows/fork-release.yml` publishes the macOS DMG, Linux AppImage and signed Android APK, and installed desktop apps update from those releases.
+
 ## The three ways to hurt yourself
 
 1. **Killing by pattern.** Never `pkill -f`, `pgrep | kill`, or `kill` a PID you found by matching a name, path, or worktree string. Your own agent process has this worktree's path in its argv, and this machine runs several other dev servers at once. Kill only a PID you captured at spawn, or the owner of your port from `ss -H -ltnp` after confirming `/proc/<pid>/cwd` is your worktree.
