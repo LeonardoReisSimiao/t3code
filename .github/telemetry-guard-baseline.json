@@ -1,0 +1,19 @@
+{
+  ".env.example :: axiom": 1,
+  "apps/marketing/src/pages/privacy-policy.astro :: axiom": 1,
+  "apps/marketing/src/pages/privacy-policy.astro :: posthog": 4,
+  "apps/mobile/app.config.ts :: axiom": 1,
+  "apps/mobile/app.config.ts :: expo-observe": 1,
+  "apps/mobile/package.json :: expo-observe": 1,
+  "apps/mobile/src/components/RenderErrorBoundary.tsx :: expo-observe": 1,
+  "apps/mobile/src/features/observability/observe.ts :: expo-observe": 2,
+  "apps/mobile/src/features/pull-requests/botBadgeImages.ts :: segment": 1,
+  "apps/server/schema/expo.graphql :: crash-reporters": 8,
+  "apps/server/schema/expo.graphql :: posthog": 54,
+  "apps/server/src/mcp/McpServerIcons.ts :: axiom": 1,
+  "apps/server/src/telemetry/AnalyticsService.ts :: posthog-key": 1,
+  "apps/server/src/telemetry/AnalyticsService.ts :: t3-ingest": 1,
+  "infra/relay/src/observability.ts :: expo-observe": 3,
+  "packages/contracts/src/relay.ts :: expo-observe": 3,
+  "packages/issue-tracker-linear/schema/linear.graphql :: posthog": 6
+}

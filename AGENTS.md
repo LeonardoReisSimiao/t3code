@@ -45,6 +45,16 @@ Of note: Most T3 Code contributions will come from T3 Code itself, often control
 - **you** = the agent reading this file. **we / us / maintainers** = Theo, Julius, and the people building T3 Code. **user** = person driving coding agents in T3 Code. **agent** = coding agent running inside T3 Code.
 - Domain terms (environment, project, thread, turn, provider, checkpoint, etc.): [00_glossary.md](docs/internals/00_glossary.md).
 
+## Fork policy: no telemetry by default
+
+This fork keeps product analytics, relay tracing and mobile diagnostics off unless the user opts in. Never change those defaults back, and never add a tracking SDK or endpoint.
+
+Syncing from upstream (`pingdotgg/t3code`) always goes through a pull request, never a direct push or the "Sync fork" button:
+
+1. `git fetch upstream main`, branch from `origin/main`, then `git merge upstream/main`.
+2. Run `node .github/scripts/telemetry-guard.cjs` before pushing. On failure, review each hit: restore the opt-in default, or remove the new SDK/endpoint. Run it with `--update` only for a hit that sends nothing, and say why in the PR.
+3. Open the PR and merge only when the `Telemetry guard` check is green.
+
 ## The three ways to hurt yourself
 
 1. **Killing by pattern.** Never `pkill -f`, `pgrep | kill`, or `kill` a PID you found by matching a name, path, or worktree string. Your own agent process has this worktree's path in its argv, and this machine runs several other dev servers at once. Kill only a PID you captured at spawn, or the owner of your port from `ss -H -ltnp` after confirming `/proc/<pid>/cwd` is your worktree.
