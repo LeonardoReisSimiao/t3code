@@ -89,6 +89,11 @@ const INVARIANTS = [
     "mobile-nitro connection traces must default off",
   ],
   [
+    "apps/mobile/app.config.ts",
+    /enabled: repoEnv\.T3CODE_MOBILE_UPDATES_ENABLED === "1",/,
+    "mobile OTA updates from upstream's EAS project must stay opt-in",
+  ],
+  [
     "apps/marketing/astro.config.mjs",
     /process\.env\.ASTRO_TELEMETRY_DISABLED = "1";/,
     "Astro CLI usage telemetry must stay disabled",
