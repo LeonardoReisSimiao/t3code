@@ -88,7 +88,26 @@ const INVARIANTS = [
     /connectionTracesEnabled: false,/,
     "mobile-nitro connection traces must default off",
   ],
+  [
+    "apps/mobile/app.config.ts",
+    /enabled: repoEnv\.T3CODE_MOBILE_UPDATES_ENABLED === "1",/,
+    "mobile OTA updates from upstream's EAS project must stay opt-in",
+  ],
+  [
+    "apps/marketing/astro.config.mjs",
+    /process\.env\.ASTRO_TELEMETRY_DISABLED = "1";/,
+    "Astro CLI usage telemetry must stay disabled",
+  ],
 ];
+
+// Upstream workflows need its runners, secrets or moderation process; a sync must not revive them.
+const ALLOWED_WORKFLOWS = new Set(["agent-context-budget.yml", "telemetry-guard.yml"]);
+
+function unexpectedWorkflows() {
+  const directory = path.join(ROOT, ".github", "workflows");
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory).filter((file) => !ALLOWED_WORKFLOWS.has(file));
+}
 
 function trackedFiles() {
   return childProcess
@@ -141,6 +160,12 @@ function main() {
     const absolute = path.join(ROOT, file);
     const text = fs.existsSync(absolute) ? fs.readFileSync(absolute, "utf8") : "";
     if (!pattern.test(text)) failures.push(`invariant: ${file}: ${reason} (expected ${pattern})`);
+  }
+
+  for (const workflow of unexpectedWorkflows()) {
+    failures.push(
+      `workflow not allowed in this fork: .github/workflows/${workflow} (git rm it, or add it to ALLOWED_WORKFLOWS after review)`,
+    );
   }
 
   const baseline = fs.existsSync(BASELINE_PATH)
